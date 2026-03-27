@@ -1,3 +1,4 @@
+import csv
 import pickle as pic
 import mysql.connector
 import random
@@ -76,7 +77,7 @@ def view_airline_data():
     except mysql.connector.Error as err:
         print(f"Error: {err}")
     finally:
-        if connection.is_connected():
+        if connection and connection.is_connected():  
             cursor.close()
             connection.close()
 
@@ -94,7 +95,7 @@ def add_airline():
     except mysql.connector.Error as err:
         print(f"Error: {err}")
     finally:
-        if connection.is_connected():
+        if connection and connection.is_connected():  
             cursor.close()
             connection.close()
 
@@ -155,7 +156,7 @@ def admin_change_price():
     except mysql.connector.Error as err:
         print(f"Error: {err}")
     finally:
-        if connection.is_connected():
+        if connection and connection.is_connected():  
             cursor.close()
             connection.close()
 
@@ -172,7 +173,7 @@ def delete_airline():
     except mysql.connector.Error as err:
         print(f"Error: {err}")
     finally:
-        if connection.is_connected():
+        if connection and connection.is_connected():  
             cursor.close()
             connection.close()
 
@@ -213,7 +214,7 @@ def add_destination():
     except mysql.connector.Error as err:
         print(f"Error: {err}")
     finally:
-        if connection.is_connected():
+        if connection and connection.is_connected():  
             cursor.close()
             connection.close()
 
@@ -230,7 +231,7 @@ def delete_destination():
     except mysql.connector.Error as err:
         print(f"Error: {err}")
     finally:
-        if connection.is_connected():
+        if connection and connection.is_connected():  
             cursor.close()
             connection.close()
 
