@@ -1,0 +1,21 @@
+.admin-main{padding-block:2.4rem 3rem}
+.admin-main h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;letter-spacing:-.04em;margin:0 0 1.3rem}
+.admin-panel{background:var(--sheet);border:1px solid var(--rule);padding:1.1rem;border-radius:.6rem;margin-bottom:1rem}
+.admin-panel h2{margin-bottom:.74rem}
+.admin-fields{display:grid;grid-template-columns:.7fr 1fr 1fr .65fr .8fr auto;gap:.7rem;align-items:end}
+.admin-fields label{margin:0;min-width:0}
+.admin-fields input:not([type=hidden]),.admin-fields select,.admin-login input:not([type=hidden]){display:block;margin-top:.32rem}
+.admin-signout{background:none;border:1px solid #b8996e;border-radius:.3rem;color:#f6e9cb;padding:.42rem .75rem}
+.admin-signout:hover{background:#345845}
+.admin-signout:focus-visible{outline-color:#f4c678}
+.admin-login{max-width:30rem}
+.admin-login p,.admin-hint{font-size:.87rem;color:var(--muted)}
+.admin-login pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}
+.admin-login .action{margin-top:.55rem}
+.admin-rows{margin-top:.9rem;border-top:1px solid var(--rule)}
+.admin-rows details{border-bottom:1px solid var(--rule)}
+.admin-rows summary{cursor:pointer;padding:.7rem .25rem}
+.admin-rows summary span{color:var(--muted);font-size:.83rem;display:inline-block;margin-left:.7rem}
+.admin-edit{grid-template-columns:1fr 1fr .65fr .8fr auto;margin:.12rem 0 .85rem}
+@media(max-width:57rem){.admin-fields,.admin-edit{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:34rem){.admin-fields,.admin-edit{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-fields button{grid-column:1/-1}.admin-panel{padding:.8rem}}

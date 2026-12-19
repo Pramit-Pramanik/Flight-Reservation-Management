@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20382c">
+  <title>Preview admin | Flight Desk</title>
+  <link rel="stylesheet" href="static/app.css">
+  <link rel="stylesheet" href="static/admin.css">
+  <script src="static/public-admin.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="frame mast-inner">
+    <a class="brand" href="./">Flight Desk</a>
+    <button type="button" id="preview-lock" class="admin-signout" hidden>Lock demo</button>
+  </div></header>
+  <main class="frame admin-main">
+    <h1>Flight admin preview</h1>
+    <p class="admin-hint">Try editing the sample catalog. Changes only apply in this browser. No airline, booking system, or real admin account is connected.</p>
+    <p class="notice notice-error" id="preview-error" role="alert" hidden></p>
+    <p class="notice notice-ok" id="preview-status" role="status" hidden></p>
+    <noscript><p class="notice notice-error">This preview needs JavaScript to load and edit sample flights.</p></noscript>
+
+    <section class="admin-panel admin-login" id="preview-gate" aria-labelledby="gate-heading">
+      <h2 id="gate-heading">Try demo access</h2>
+      <p>Public example password: <code>flightdesk-demo</code>. This is part of the demo, not a security control.</p>
+      <form id="preview-login">
+        <label for="preview-password">Example password</label>
+        <input id="preview-password" type="password" autocomplete="off" maxlength="64" required>
+        <button type="submit" class="action">Unlock demo</button>
+      </form>
+    </section>
+
+    <div id="preview-editor" hidden>
+      <section class="admin-panel" aria-labelledby="add-heading">
+        <h2 id="add-heading">Add a sample flight</h2>
+        <form class="admin-fields" id="preview-add">
+          <label>Flight code<input name="id" placeholder="e.g. D10" maxlength="16" required></label>
+          <label>Airline<select name="airline" required><option value="">Choose airline</option></select></label>
+          <label>Destination<input name="destination" maxlength="100" required></label>
+          <label>Available seats<input name="seats" type="number" min="0" max="10000" step="1" inputmode="numeric" required></label>
+          <label>Fare per seat (INR)<input name="price" type="number" min="0.01" max="9999999999.99" step="0.01" inputmode="decimal" required></label>
+          <button type="submit" class="action">Add flight</button>
+        </form>
+      </section>
+      <section class="admin-panel" aria-labelledby="edit-heading">
+        <h2 id="edit-heading">Edit sample flights</h2>
+        <p class="admin-hint">Open a flight to edit it. The preview uses your saved changes when you return to the flight board.</p>
+        <p><a href="./">Back to flight board</a></p>
+        <div class="admin-rows" id="preview-flights"></div>
+      </section>
+      <section class="admin-panel" aria-labelledby="reset-heading">
+        <h2 id="reset-heading">Restore the sample catalog</h2>
+        <p class="admin-hint">Remove this browser’s changes and return to the original sample flights.</p>
+        <button class="action" type="button" id="preview-reset">Reset sample flights</button>
+      </section>
+    </div>
+  </main>
+  <template id="flight-editor">
+    <details>
+      <summary><strong></strong><span></span><span></span></summary>
+      <form class="admin-fields admin-edit">
+        <label>Airline<select name="airline" required></select></label>
+        <label>Destination<input name="destination" maxlength="100" required></label>
+        <label>Available seats<input name="seats" type="number" min="0" max="10000" step="1" inputmode="numeric" required></label>
+        <label>Fare per seat (INR)<input name="price" type="number" min="0.01" max="9999999999.99" step="0.01" inputmode="decimal" required></label>
+        <button type="submit" class="action">Save flight</button>
+      </form>
+    </details>
+  </template>
+</body>
+</html>
