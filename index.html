@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>Flight Desk | Reservation Management</title>
+  <link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to flights</a>
+  <header class="mast frame">
+    <a class="brand" href="./" aria-label="Flight Desk home">
+      <span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="m3 16 18-9M7 6l6 5-3 6m3-6 6 2m-13 3-3-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      Flight Desk
+    </a>
+    <nav aria-label="Main">
+      <a href="#flights">Flights</a><a href="#bookings">Run the app</a>
+    </nav>
+    <span class="tag">Public preview</span>
+  </header>
+  <main id="main" class="frame">
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        
+        <h1 id="intro-title">Explore the<br>flight catalogue.</h1>
+        <p>Browse the original project's sample routes and fares. This public preview is read-only; the Python/MySQL app handles demo reservations locally.</p>
+      </div>
+      <svg class="hero-art" viewBox="0 0 440 232" fill="none" aria-hidden="true">
+        <defs><pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#9eb3a8" stroke-width=".65" opacity=".63"/></pattern></defs>
+        <rect x="2" y="2" width="436" height="228" rx="14" fill="url(#mesh)" stroke="#aebdb2"/>
+        <path d="M43 180C98 221 146 76 238 101s117 50 155-37" stroke="#547467" stroke-width="2.5" stroke-dasharray="5 7"/>
+        <path d="M65 53h55m-27-26v54m260 101h54m-27-27v54" stroke="#99aca5"/>
+        <circle cx="43" cy="180" r="7.5" fill="#f4f1e8" stroke="#a8412f" stroke-width="3"/>
+        <circle cx="393" cy="64" r="7.5" fill="#f4f1e8" stroke="#a8412f" stroke-width="3"/>
+        <circle cx="241" cy="102" r="42" fill="#f4f1e8" stroke="#aec0b5"/>
+        <path d="m225 118 31-34m-26 7 11 10-4 13m4-13 14 1m-26 14-7-2" stroke="#a8412f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </section>
+
+    
+    
+    
+
+    <div class="dashboard">
+      <section id="flights" class="panel board" aria-labelledby="flight-heading">
+        <header class="panel-heading"><div><h2 id="flight-heading">Flight board</h2></div><span class="counter" role="status">9 flights</span></header>
+        <form method="get" action="./" class="filters" aria-label="Filter flights">
+          <div><label for="search">Destination</label><input type="search" id="search" name="q" value="" placeholder="Search cities" maxlength="100"></div>
+          <div><label for="airline">Airline</label><select id="airline" name="airline"><option value="">All airlines</option><option value="Air India">Air India</option><option value="Indigo">Indigo</option><option value="Vistara">Vistara</option></select></div>
+          <button type="submit" class="action filter-button">Find flights</button>
+        </form>
+        <button id="clear-preview" type="button" class="reset">Clear filters</button>
+        
+        <div class="board-head" aria-hidden="true"><span>Destination / Airline</span><span>Availability</span><span>Demo fare (INR)</span><span class="board-action-label">Mode</span></div>
+        <ul class="flight-list" aria-label="Matching sample flights">
+          
+          <li class="flight-row" data-destination="Bangalore" data-airline="Vistara">
+            <div class="destination">
+              <span class="airport-code" aria-hidden="true">BLR</span>
+              <div><strong>Bangalore</strong><small>Vistara</small></div>
+            </div>
+            <p class="availability">100 seats left</p>
+            <p class="amount"><strong>&#8377;1,000.00</strong><span> per seat</span></p>
+            <p class="inactive">Preview only</p>
+          </li>
+          
+          <li class="flight-row" data-destination="Bangalore" data-airline="Air India">
+            <div class="destination">
+              <span class="airport-code" aria-hidden="true">BLR</span>
+              <div><strong>Bangalore</strong><small>Air India</small></div>
+            </div>
+            <p class="availability">100 seats left</p>
+            <p class="amount"><strong>&#8377;2,000.00</strong><span> per seat</span></p>
+            <p class="inactive">Preview only</p>
+          </li>
+          
+          <li class="flight-row" data-destination="Bangalore" data-airline="Indigo">
+            <div class="destination">
+              <span class="airport-code" aria-hidden="true">BLR</span>
+              <div><strong>Bangalore</strong><small>Indigo</small></div>
+            </div>
+            <p class="availability">100 seats left</p>
+            <p class="amount"><strong>&#8377;3,000.00</strong><span> per seat</span></p>
+            <p class="inactive">Preview only</p>
+          </li>
+          
+          <li class="flight-row" data-destination="Delhi" data-airline="Air India">
+            <div class="destination">
+              <span class="airport-code" aria-hidden="true">DEL</span>
+              <div><strong>Delhi</strong><small>Air India</small></div>
+            </div>
+            <p class="availability">100 seats left</p>
+            <p class="amount"><strong>&#8377;3,000.00</strong><span> per seat</span></p>
+            <p class="inactive">Preview only</p>
+          </li>
+          
+          <li class="flight-row" data-destination="Delhi" data-airline="Vistara">
+            <div class="destination">
+              <span class="airport-code" aria-hidden="true">DEL</span>
+              <div><strong>Delhi</strong><small>Vistara</small></div>
+            </div>
+            <p class="availability">100 seats left</p>
+            <p class="amount"><strong>&#8377;4,000.00</strong><span> per seat</span></p>
+            <p class="inactive">Preview only</p>
+          </li>
+          
+          <li class="flight-row" data-destination="Delhi" data-airline="Indigo">
+            <div class="destination">
+              <span class="airport-code" aria-hidden="true">DEL</span>
+              <div><strong>Delhi</strong><small>Indigo</small></div>
+            </div>
+            <p class="availability">100 seats left</p>
+            <p class="amount"><strong>&#8377;6,000.00</strong><span> per seat</span></p>
+            <p class="inactive">Preview only</p>
+          </li>
+          
+          <li class="flight-row" data-destination="Kolkata" data-airline="Vistara">
+            <div class="destination">
+              <span class="airport-code" aria-hidden="true">CCU</span>
+              <div><strong>Kolkata</strong><small>Vistara</small></div>
+            </div>
+            <p class="availability">100 seats left</p>
+            <p class="amount"><strong>&#8377;2,000.00</strong><span> per seat</span></p>
+            <p class="inactive">Preview only</p>
+          </li>
+          
+          <li class="flight-row" data-destination="Kolkata" data-airline="Indigo">
+            <div class="destination">
+              <span class="airport-code" aria-hidden="true">CCU</span>
+              <div><strong>Kolkata</strong><small>Indigo</small></div>
+            </div>
+            <p class="availability">100 seats left</p>
+            <p class="amount"><strong>&#8377;4,000.00</strong><span> per seat</span></p>
+            <p class="inactive">Preview only</p>
+          </li>
+          
+          <li class="flight-row" data-destination="Kolkata" data-airline="Air India">
+            <div class="destination">
+              <span class="airport-code" aria-hidden="true">CCU</span>
+              <div><strong>Kolkata</strong><small>Air India</small></div>
+            </div>
+            <p class="availability">100 seats left</p>
+            <p class="amount"><strong>&#8377;6,000.00</strong><span> per seat</span></p>
+            <p class="inactive">Preview only</p>
+          </li>
+          
+        </ul><p id="preview-empty" class="empty" hidden>No routes match those filters.</p>
+        
+      </section>
+
+      <aside id="bookings" class="panel reservations" aria-labelledby="booking-heading">
+        <header class="panel-heading"><div><h2 id="booking-heading">Run the full demo</h2></div><span class="counter">0</span></header>
+        <p class="empty">To try booking, cancellation and real MySQL persistence, <a href="https://github.com/Pramit-Pramanik/Flight-Reservation-Management#run-locally">follow the local setup guide</a>.</p>
+        <p class="sandbox"><strong>Portfolio demo only.</strong> This board uses a historical project dataset. Reservations are simulated, with no payment or airline connection.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="frame footer"><span>Flight Desk</span><span>Historical sample data · No real bookings</span></footer>
+<script src="static/demo.js" defer></script></body>
+</html>
