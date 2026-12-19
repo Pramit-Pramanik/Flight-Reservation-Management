@@ -120,6 +120,6 @@
     <footer class="site-foot">Sample fares and seats; no payment or airline connection. Seats are not assigned together.</footer>
   </main>
   <script src="{{ 'static/flight-motion.js' if preview else url_for('static', filename='flight-motion.js') }}" defer></script>
-  {% if preview %}<script src="static/public-bookings.js" defer></script><script src="static/demo.js" defer></script>{% endif %}
+  {% if preview %}<script src="static/public-bookings.js" defer></script><script src="static/demo.js?v=booking-1" defer></script>{% endif %}
 </body>
 </html>
