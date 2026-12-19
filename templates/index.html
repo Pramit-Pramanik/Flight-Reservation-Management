@@ -14,7 +14,7 @@
       <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 14.5 21 5l-6 15-3.5-6.5L3 14.5Zm8.5-1L21 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Flight Desk
     </a>
-    {% if preview %}<span class="data-label">Public preview</span>{% else %}<a class="data-label" href="{{ url_for('admin.index') }}">Flight admin</a>{% endif %}
+    {% if preview %}<a class="data-label" href="admin.html">Demo admin</a>{% else %}<a class="data-label" href="{{ url_for('admin.index') }}">Flight admin</a>{% endif %}
   </div></header>
   <section class="hero" aria-labelledby="page-heading">
     <div class="frame hero-inner">
@@ -25,8 +25,8 @@
           <path data-play fill="currentColor" d="M8 5v14l11-7z" hidden/>
         </svg>
       </button>
-      <h1 id="page-heading">{{ 'Browse sample flights' if preview else 'Plan a group flight' }}</h1>
-      <p>{{ 'Sample routes and fares in a read-only preview.' if preview else 'Compare the total fare before you book.' }}</p>
+      <h1 id="page-heading">Plan a group flight</h1>
+      <p>{{ 'Compare sample fares for your whole group.' if preview else 'Compare the total fare before you book.' }}</p>
     </div>
   </section>
 
@@ -34,11 +34,9 @@
     <form method="get" action="{{ './' if preview else url_for('index', _anchor='flights') }}" id="planner" class="filters" aria-label="Trip criteria">
       <div><label for="search">Destination</label><input type="search" id="search" name="q" value="{{ q }}" placeholder="e.g. Delhi" maxlength="100"></div>
       <div><label for="airline">Airline</label><select id="airline" name="airline"><option value="">All airlines</option>{% for carrier in airlines %}<option value="{{ carrier }}"{% if carrier == airline %} selected{% endif %}>{{ carrier }}</option>{% endfor %}</select></div>
-      {% if not preview %}
       <div><label for="travelers">Travelers</label><input type="number" id="travelers" name="travelers" value="{{ travelers }}" min="1" max="9" required inputmode="numeric"></div>
       <div><label for="budget">Total budget <span>(optional)</span></label><div class="currency-input"><span aria-hidden="true">₹</span><input type="number" id="budget" name="budget" value="{{ budget_text }}" min="0" max="99999999" step="0.01" inputmode="decimal" placeholder="Any budget"></div></div>
-      {% endif %}
-      <button type="submit" class="action filter-button">{{ 'Find flights' if preview else 'Compare fares' }}</button>
+      <button type="submit" class="action filter-button">Compare fares</button>
     </form>
     {% if trip_error %}<p class="notice notice-error" role="alert">{{ trip_error }} Update your criteria and compare again.</p>{% endif %}
     {% if not db_online %}<p class="notice notice-error" role="alert">The database is unavailable. Refresh after the local MySQL service is back.</p>{% endif %}
@@ -50,6 +48,7 @@
           <div class="heading-tools"><span class="counter" role="status">{{ flights|length }} {{ 'option' if flights|length == 1 else 'options' }}</span>
           {% if preview %}<button id="clear-preview" type="button" class="reset">Clear filters</button>{% elif q or airline or travelers != 1 or budget_text %}<a href="{{ url_for('index') }}" class="reset">Reset</a>{% endif %}</div>
         </header>
+        {% if preview %}<div id="preview-summary" class="fit-summary" hidden role="status"></div>{% endif %}
         {% if flights and not preview and not trip_error %}
           {% if best %}
           <div class="fit-summary"><strong>{{ fit_count }} {{ 'option fits' if fit_count == 1 else 'options fit' }} your group</strong><span>Lowest group fare: ₹{{ "{:,.2f}".format(best.group_total) }} · {{ best.airline }} to {{ best.destination }}</span></div>
@@ -59,10 +58,10 @@
         {% endif %}
         {% if flights %}
         <div class="flight-table">
-        <div class="board-head" aria-hidden="true"><span>Destination / Airline</span><span>Seats</span><span>{{ 'Fare per seat' if preview else 'Group fare' }}</span><span class="board-action-label">{{ '' if preview else 'Reservation' }}</span></div>
+        <div class="board-head" aria-hidden="true"><span>Destination / Airline</span><span>Seats</span><span>Group fare</span><span class="board-action-label">{{ 'Group fit' if preview else 'Reservation' }}</span></div>
         <ul class="flight-list" aria-label="Matching sample flights">
           {% for flight in flights %}
-          <li class="flight-row{% if not preview and best and flight.id == best.id %} featured-row{% endif %}" data-destination="{{ flight.destination }}" data-airline="{{ flight.airline }}">
+          <li class="flight-row{% if not preview and best and flight.id == best.id %} featured-row{% endif %}" data-destination="{{ flight.destination }}" data-airline="{{ flight.airline }}"{% if preview %} data-id="{{ flight.id }}" data-seats="{{ flight.seats }}" data-price="{{ flight.price }}"{% endif %}>
             <div class="destination">
               {% if airport_codes.get(flight.destination) %}<span class="airport-code" aria-hidden="true">{{ airport_codes[flight.destination] }}</span>{% endif %}
               <div><strong>{{ flight.destination }}</strong><small>{{ flight.airline }}</small></div>
@@ -94,7 +93,7 @@
         <header class="panel-heading"><h2 id="booking-heading">{{ 'Run locally' if preview else 'Reservations' }}</h2>{% if not preview %}<span class="counter">{{ bookings|length }}</span>{% endif %}</header>
         {% if notice %}<p class="notice notice-ok" role="status">{{ notice }}</p>{% endif %}
         {% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
-        {% if preview %}<p>Use the <a href="https://github.com/Pramit-Pramanik/Flight-Reservation-Management#run-the-full-demo-locally">local setup guide</a> to compare group budgets and try simulated reservations.</p>
+        {% if preview %}<p>Public preview: compare fares and try <a href="admin.html">demo admin</a> in your browser. This is read-only for reservations; to book or cancel sample seats, <a href="https://github.com/Pramit-Pramanik/Flight-Reservation-Management#run-the-full-demo-locally">run the app locally</a>.</p>
         {% elif bookings %}
         <ul class="ticket-list" aria-label="Saved reservations">
           {% for booking in bookings %}

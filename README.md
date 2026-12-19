@@ -2,7 +2,7 @@
 
 A flight reservation demo built on the original Flight Reservation Management project. The browser and terminal interfaces share the same Python reservation logic and MySQL database.
 
-- **[Open the public preview](https://pramit-pramanik.github.io/Flight-Reservation-Management/)** to explore routes by destination and airline, with no sign-in.
+- **[Open the public preview](https://pramit-pramanik.github.io/Flight-Reservation-Management/)** to compare sample group fares and explore the [public admin demo](https://pramit-pramanik.github.io/Flight-Reservation-Management/admin.html). Enter the public demo password `flightdesk-demo` to try editing sample inventory in your browser.
 - **Run locally** to compare the total fare for 1–9 travelers against a group budget, then reserve or cancel sample seats.
 - Read the [audit and verification report](AUDIT.md) for the refactor, testing, and hosting limits.
 
@@ -42,7 +42,7 @@ Open [localhost:5088](http://localhost:5088/). Try Delhi for four travelers with
 
 ## Manage demo flights locally
 
-From the project folder, run `python -m flight_reservation.admin` in the activated virtual environment (Windows alternative: `.venv\Scripts\python.exe -m flight_reservation.admin`). Choose and confirm a 12–128 character admin password in the terminal, then open [Flight admin](http://localhost:5088/admin/). Re-run the same command to change the password. It is stored as a hash in the ignored local folder, never in Git. The public preview cannot sign in or change flights.
+From the project folder, run `python -m flight_reservation.admin` in the activated virtual environment (Windows alternative: `.venv\Scripts\python.exe -m flight_reservation.admin`). Choose and confirm a 12–128 character admin password in the terminal, then open [Flight admin](http://localhost:5088/admin/). Re-run the same command to change the password. It is stored as a hash in the ignored local folder, never in Git. The public demo has its own openly shared access code and a separate browser-only inventory. It cannot sign into this local admin page or modify MySQL.
 
 The admin page can add sample flights for existing airlines, or edit a flight's airline, destination, available seats and fare. An itinerary cannot change while reservations still reference it, and a seat count that changed while an admin was editing must be reviewed before saving. Prices in existing reservations are not recalculated.
 
@@ -60,7 +60,7 @@ The admin page can add sample flights for existing airlines, or edit a flight's 
 
 Run the test suite with `python -m pip install -r requirements-dev.txt` and `python -m pytest -q`. To include the integration test, configure a **disposable seeded demo database**, then set `RUN_MYSQL_TESTS=1` in the environment before running pytest.
 
-Generate a standalone Pages preview with `python -m flight_reservation.export_preview .local/public-preview`. GitHub Pages serves only that static output. It does not host Flask, store customer data, or make bookings.
+Generate a standalone Pages preview with `python -m flight_reservation.export_preview .local/public-preview`. GitHub Pages serves only that static output. Demo admin edits stay in the visitor’s browser and can be reset there. GitHub Pages does not host Flask, store customer data, or make bookings.
 
 ### Reference and design credits
 
