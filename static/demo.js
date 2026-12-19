@@ -10,6 +10,11 @@
   const list = document.querySelector(".flight-list");
   const money = new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR"});
   const airport = { Delhi: "DEL", Kolkata: "CCU", Bangalore: "BLR" };
+  const store = window.FlightDeskBookings;
+  const bookingList = document.querySelector("#demo-booking-list");
+  const bookingCount = document.querySelector("#demo-booking-count");
+  const bookingEmpty = document.querySelector("#demo-booking-empty");
+  const bookingStatus = document.querySelector("#demo-booking-status");
   const key = "flight-desk.public-flights.v1";
   const initial = Array.from(list.children, row => ({
     id: row.dataset.id,
@@ -37,7 +42,42 @@
     return node;
   }
 
-  function renderRow(flight, people, best) {
+  function feedback(message, error = false) {
+    bookingStatus.textContent = message;
+    bookingStatus.classList.toggle("notice-error", error);
+    bookingStatus.classList.toggle("notice-ok", !error);
+    bookingStatus.hidden = false;
+  }
+
+  function renderBookings(records) {
+    bookingCount.textContent = records.length;
+    bookingEmpty.hidden = records.length !== 0;
+    bookingList.replaceChildren(...records.map(item => {
+      const row = el("li", "ticket");
+      const tail = el("div", "ticket-footer");
+      const cancel = el("button", "cancel", "Cancel");
+      cancel.type = "button";
+      cancel.setAttribute("aria-label", "Cancel demo booking " + item.reference);
+      cancel.addEventListener("click", async () => {
+        cancel.disabled = true;
+        try {
+          await store.runExclusive(() => store.cancel(item.reference));
+          feedback("Demo booking canceled. Your sample seats are available again.");
+        } catch (error) { feedback(error.message, true); }
+        applyFilters();
+        document.querySelector("#booking-heading").focus();
+      });
+      const reference = el("p");
+      reference.append("Reference ", el("code", "", item.reference));
+      tail.append(el("strong", "", money.format(item.total / 100)), cancel);
+      row.append(el("strong", "", item.destination),
+        el("p", "", item.airline + " · " + item.seats + (item.seats === 1 ? " seat" : " seats")),
+        reference, tail);
+      return row;
+    }));
+  }
+
+  function renderRow(flight, people, best, canBook, limit) {
     const row = el("li", "flight-row" + (best ? " featured-row" : ""));
     const destination = el("div", "destination");
     if (Object.hasOwn(airport, flight.destination)) {
@@ -53,13 +93,39 @@
     amount.append(el("strong", "", money.format(flight.total / 100)),
       el("small", "", people + " × " + money.format(flight.price) + " per seat"));
     const reasons = [!flight.enough && "Not enough seats", !flight.affordable && "Over budget"].filter(Boolean);
-    const state = el("p", reasons.length ? "inactive" : "availability", reasons.join(" · ") || "Fits group");
+    let state = el("p", reasons.length ? "inactive" : "availability", reasons.join(" · ") || "Booking unavailable");
+    if (flight.fits && canBook) {
+      state = el("div", "reserve");
+      const button = el("button", "action reserve-button", "Book " + people);
+      button.type = "button";
+      button.setAttribute("aria-label", "Book " + people + " demo " + (people === 1 ? "seat" : "seats") +
+        " to " + flight.destination + " on " + flight.airline);
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        try {
+          const item = await store.runExclusive(() => store.reserve(
+            readFlights().find(candidate => candidate.id === flight.id), people,
+            Math.round(flight.price * 100), limit));
+          feedback("Demo booking saved. Reference: " + item.reference + ".");
+        } catch (error) { feedback(error.message, true); }
+        applyFilters();
+        document.querySelector("#booking-heading").focus();
+      });
+      state.append(button);
+    }
     row.append(destination, seats, amount, state);
     return row;
   }
 
   function applyFilters() {
-    if (!travelers.validity.valid || !budget.validity.valid) return;
+    let records = [];
+    let canBook = true;
+    try { records = store.read(); renderBookings(records); }
+    catch { canBook = false; feedback("Demo booking storage is unavailable in this browser.", true); }
+    if (!travelers.validity.valid || !budget.validity.valid) {
+      list.querySelectorAll("button").forEach(button => { button.disabled = true; });
+      return;
+    }
     const people = Number(travelers.value);
     const limit = budget.value === "" ? Infinity : Math.round(Number(budget.value) * 100);
     const query = search.value.trim().toLocaleLowerCase("en-IN");
@@ -68,13 +134,14 @@
        flight.id.toLocaleLowerCase("en-IN").includes(query)) &&
       (!airline.value || flight.airline === airline.value)).map(flight => {
         const total = Math.round(flight.price * 100) * people;
-        const enough = flight.seats >= people;
+        const seats = Math.max(0, flight.seats - store.occupied(records, flight.id));
+        const enough = seats >= people;
         const affordable = total <= limit;
-        return {...flight, total, enough, affordable, fits: enough && affordable};
+        return {...flight, seats, total, enough, affordable, fits: enough && affordable};
       }).sort((a, b) => Number(b.fits) - Number(a.fits) || a.total - b.total ||
         a.destination.localeCompare(b.destination) || a.id.localeCompare(b.id));
     const fits = rows.filter(flight => flight.fits);
-    list.replaceChildren(...rows.map(flight => renderRow(flight, people, flight === fits[0])));
+    list.replaceChildren(...rows.map(flight => renderRow(flight, people, flight === fits[0], canBook, limit)));
     count.textContent = rows.length + (rows.length === 1 ? " option" : " options");
     empty.hidden = rows.length !== 0;
     summary.hidden = rows.length === 0;
@@ -94,7 +161,7 @@
     search.focus();
   });
   window.addEventListener("storage", event => {
-    if (event.key === key || event.key === null) applyFilters();
+    if (event.key === key || event.key === store.key || event.key === null) applyFilters();
   });
   window.addEventListener("pageshow", applyFilters);
   applyFilters();

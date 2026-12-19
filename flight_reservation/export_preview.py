@@ -37,7 +37,7 @@ def export(destination):
         "flights": [dict(row, price=float(row["price"])) for row in flights],
     }, ensure_ascii=False), encoding="utf-8")
     (destination / ".nojekyll").touch()
-    for name in ("app.css", "admin.css", "demo.js", "public-admin.js", "flight-motion.js", "flight-etch.svg", "manrope-variable.ttf", "manrope-OFL.txt"):
+    for name in ("app.css", "admin.css", "demo.js", "public-admin.js", "public-bookings.js", "flight-motion.js", "flight-etch.svg", "manrope-variable.ttf", "manrope-OFL.txt"):
         shutil.copyfile(ROOT / "static" / name, assets / name)
 
 

@@ -8,7 +8,7 @@
 | High | Reserving and canceling seats used separate writes and did not consistently tie cancellation to the reservation owner. | The repository scopes reservation reads and cancels to the owner. MySQL updates the seat count and reservation together in one transaction; a repeated cancellation cannot restore seats twice. |
 | High | The terminal's numeric conversion and file assumptions did not match the existing text IDs or a normal local checkout. | The catalog validates and preserves IDs like `A01` and `D1`, resolves files from the project, and validates references, capacity, and fares before import. |
 | Medium | Business logic, SQL, and user prompts were interleaved in one large file. | Terminal, Flask, and export are small interfaces on top of a shared catalog and repository. The original `python final.py` entry point still works. |
-| Medium | There was no public/private boundary for a website. | The published preview uses only the catalog and local browser filtering. It does not expose the database, accounts, or mutation endpoints. Local browser writes require session ownership and a CSRF token. |
+| Medium | There was no public/private boundary for a website. | The published demo uses the sample catalog and stores simulated reservations and inventory edits only in the visitor’s browser. It does not expose the database, accounts, or mutation endpoints. Local browser writes require session ownership and a CSRF token. |
 
 ## Verification
 

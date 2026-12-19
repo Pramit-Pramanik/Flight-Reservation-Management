@@ -7,6 +7,7 @@
   <title>Preview admin | Flight Desk</title>
   <link rel="stylesheet" href="static/app.css">
   <link rel="stylesheet" href="static/admin.css">
+  <script src="static/public-bookings.js" defer></script>
   <script src="static/public-admin.js" defer></script>
 </head>
 <body>
@@ -16,7 +17,7 @@
   </div></header>
   <main class="frame admin-main">
     <h1>Flight admin preview</h1>
-    <p class="admin-hint">Try editing the sample catalog. Changes only apply in this browser. No airline, booking system, or real admin account is connected.</p>
+    <p class="admin-hint">Try editing the sample catalog. Changes only apply in this browser. Demo bookings and inventory edits stay in this browser. Nothing connects to a real airline or admin account.</p>
     <p class="notice notice-error" id="preview-error" role="alert" hidden></p>
     <p class="notice notice-ok" id="preview-status" role="status" hidden></p>
     <noscript><p class="notice notice-error">This preview needs JavaScript to load and edit sample flights.</p></noscript>
@@ -38,7 +39,7 @@
           <label>Flight code<input name="id" placeholder="e.g. D10" maxlength="16" required></label>
           <label>Airline<select name="airline" required><option value="">Choose airline</option></select></label>
           <label>Destination<input name="destination" maxlength="100" required></label>
-          <label>Available seats<input name="seats" type="number" min="0" max="10000" step="1" inputmode="numeric" required></label>
+          <label>Seat capacity<input name="seats" type="number" min="0" max="10000" step="1" inputmode="numeric" required></label>
           <label>Fare per seat (INR)<input name="price" type="number" min="0.01" max="9999999999.99" step="0.01" inputmode="decimal" required></label>
           <button type="submit" class="action">Add flight</button>
         </form>
@@ -62,7 +63,7 @@
       <form class="admin-fields admin-edit">
         <label>Airline<select name="airline" required></select></label>
         <label>Destination<input name="destination" maxlength="100" required></label>
-        <label>Available seats<input name="seats" type="number" min="0" max="10000" step="1" inputmode="numeric" required></label>
+        <label>Seat capacity<input name="seats" type="number" min="0" max="10000" step="1" inputmode="numeric" required></label>
         <label>Fare per seat (INR)<input name="price" type="number" min="0.01" max="9999999999.99" step="0.01" inputmode="decimal" required></label>
         <button type="submit" class="action">Save flight</button>
       </form>

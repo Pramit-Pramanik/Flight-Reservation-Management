@@ -3,6 +3,7 @@
   const editsKey = 'flight-desk.public-flights.v1';
   const sessionKey = 'flight-desk.public-admin.demo.v1';
   const password = 'flightdesk-demo';
+  const bookings = window.FlightDeskBookings;
   const byId = id => document.getElementById(id);
   const login = byId('preview-login');
   const gate = byId('preview-gate');
@@ -69,6 +70,11 @@
     return {destination, airline, seats:Number(seatsText), price:Number(priceText)};
   }
 
+  function currentFlights() {
+    const saved = localStorage.getItem(editsKey);
+    return saved ? readRows(JSON.parse(saved)) : [...original];
+  }
+
   function persist(next) {
     try { localStorage.setItem(editsKey, JSON.stringify(next)); }
     catch { throw new Error('Browser storage is unavailable. No flight changes were saved.'); }
@@ -81,24 +87,34 @@
     const form = fragment.querySelector('form');
     const [city, flight, availability] = fragment.querySelectorAll('summary > *');
     const id = String(initial.id);
-    let current = initial;
     function describe(row) {
       city.textContent = row.destination;
       flight.textContent = row.airline + ' · ' + id;
-      availability.textContent = row.seats + (row.seats === 1 ? ' seat' : ' seats') + ' · ' + fare.format(row.price);
+      availability.textContent = row.seats + ' capacity · ' + fare.format(row.price);
     }
     describe(initial);
     airlinesFor(form.elements.namedItem('airline'), initial.airline);
     form.elements.namedItem('destination').value = initial.destination;
     form.elements.namedItem('seats').value = initial.seats;
     form.elements.namedItem('price').value = initial.price;
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
       try {
-        const update = {...current, ...fields(form, [...airlines, current.airline])};
-        persist(flights.map(record => String(record.id) === id ? update : record));
-        current = update;
-        describe(update);
+        await bookings.runExclusive(() => {
+          const latest = currentFlights();
+          const previous = latest.find(record => String(record.id) === id);
+          if (!previous) throw new Error('This sample flight is no longer in the catalog.');
+          const update = {...previous, ...fields(form, [...airlines, previous.airline])};
+          const held = bookings.occupied(bookings.read(), id);
+          if (held && (update.destination !== previous.destination || update.airline !== previous.airline)) {
+            throw new Error('Cancel the demo bookings before changing this itinerary.');
+          }
+          if (update.seats < held) {
+            throw new Error('Seat capacity cannot be lower than the number of booked seats.');
+          }
+          persist(latest.map(record => String(record.id) === id ? update : record));
+          describe(update);
+        });
         feedback('Saved flight ' + id + ' in this browser.');
       } catch (error) {
         feedback(error.message, true);
@@ -176,16 +192,18 @@
     feedback('Demo locked. Your browser edits were kept.');
   });
 
-  add.addEventListener('submit', event => {
+  add.addEventListener('submit', async event => {
     event.preventDefault();
     try {
       const id = String(new FormData(add).get('id') || '').trim().toUpperCase();
       if (!/^[A-Z0-9][A-Z0-9-]{0,15}$/.test(id)) throw new Error('Enter a flight code of 1 to 16 letters, digits, or internal hyphens.');
-      if (flights.some(row => String(row.id).toUpperCase() === id)) throw new Error('That flight code already exists.');
       const row = {id, ...fields(add)};
-      persist([...flights, row]);
-      if (flights.length === 1) list.replaceChildren();
-      list.append(rowFor(row));
+      await bookings.runExclusive(() => {
+        const latest = currentFlights();
+        if (latest.some(f => String(f.id).toUpperCase() === id)) throw new Error('That flight code already exists.');
+        persist([...latest, row]);
+        paint();
+      });
       add.reset();
       add.elements.namedItem('id').focus();
       feedback('Added flight ' + id + ' in this browser.');
@@ -194,15 +212,18 @@
     }
   });
 
-  byId('preview-reset').addEventListener('click', () => {
+  byId('preview-reset').addEventListener('click', async () => {
     if (!window.confirm('Restore the original sample catalog and remove this browser’s edits?')) return;
     try {
-      localStorage.removeItem(editsKey);
-      flights = [...original];
-      paint();
+      await bookings.runExclusive(() => {
+        if (bookings.read().length) throw new Error('Cancel your demo bookings before resetting the catalog.');
+        localStorage.removeItem(editsKey);
+        flights = [...original];
+        paint();
+      });
       feedback('Original sample catalog restored.');
-    } catch {
-      feedback('Browser storage is unavailable. Your edits were not reset.', true);
+    } catch (error) {
+      feedback(error.message, true);
     }
   });
 

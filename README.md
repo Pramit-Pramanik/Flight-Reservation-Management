@@ -2,7 +2,7 @@
 
 A flight reservation demo built on the original Flight Reservation Management project. The browser and terminal interfaces share the same Python reservation logic and MySQL database.
 
-- **[Open the public preview](https://pramit-pramanik.github.io/Flight-Reservation-Management/)** to compare sample group fares and explore the [public admin demo](https://pramit-pramanik.github.io/Flight-Reservation-Management/admin.html). Enter the public demo password `flightdesk-demo` to try editing sample inventory in your browser.
+- **[Open the public preview](https://pramit-pramanik.github.io/Flight-Reservation-Management/)** to compare sample group fares, book or cancel demo seats, and explore the [public admin demo](https://pramit-pramanik.github.io/Flight-Reservation-Management/admin.html). Enter the public demo password `flightdesk-demo` to try editing sample inventory in your browser.
 - **Run locally** to compare the total fare for 1–9 travelers against a group budget, then reserve or cancel sample seats.
 - Read the [audit and verification report](AUDIT.md) for the refactor, testing, and hosting limits.
 
@@ -55,12 +55,12 @@ The admin page can add sample flights for existing airlines, or edit a flight's 
 | `flight_reservation/repository.py` | Handles queries, accounts, and transactional booking and cancellation. |
 | `final.py`, `flight_reservation/cli.py` | Provide the original terminal entry point and workflows. |
 | `flight_reservation/web.py`, `templates/`, `static/` | Render the Flask interface using Jinja and plain CSS. |
-| `flight_reservation/export_preview.py` | Exports a public, read-only catalog without a database connection. |
+| `flight_reservation/export_preview.py` | Exports the public browser-only flight demo without a database connection. |
 | `tests/` | Cover validation, the web flow, MySQL transactions, and public export. |
 
 Run the test suite with `python -m pip install -r requirements-dev.txt` and `python -m pytest -q`. To include the integration test, configure a **disposable seeded demo database**, then set `RUN_MYSQL_TESTS=1` in the environment before running pytest.
 
-Generate a standalone Pages preview with `python -m flight_reservation.export_preview .local/public-preview`. GitHub Pages serves only that static output. Demo admin edits stay in the visitor’s browser and can be reset there. GitHub Pages does not host Flask, store customer data, or make bookings.
+Generate a standalone Pages preview with `python -m flight_reservation.export_preview .local/public-preview`. GitHub Pages serves only that static output. Demo reservations and inventory changes are saved only in the visitor’s browser. They are not real tickets, do not collect payments, and do not use Flask or MySQL. Cancel demo bookings before resetting your browser’s catalog.
 
 ### Reference and design credits
 

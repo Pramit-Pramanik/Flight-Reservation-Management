@@ -58,7 +58,7 @@
         {% endif %}
         {% if flights %}
         <div class="flight-table">
-        <div class="board-head" aria-hidden="true"><span>Destination / Airline</span><span>Seats</span><span>Group fare</span><span class="board-action-label">{{ 'Group fit' if preview else 'Reservation' }}</span></div>
+        <div class="board-head" aria-hidden="true"><span>Destination / Airline</span><span>Seats</span><span>Group fare</span><span class="board-action-label">Reservation</span></div>
         <ul class="flight-list" aria-label="Matching sample flights">
           {% for flight in flights %}
           <li class="flight-row{% if not preview and best and flight.id == best.id %} featured-row{% endif %}" data-destination="{{ flight.destination }}" data-airline="{{ flight.airline }}"{% if preview %} data-id="{{ flight.id }}" data-seats="{{ flight.seats }}" data-price="{{ flight.price }}"{% endif %}>
@@ -90,10 +90,13 @@
       </section>
 
       <aside id="bookings" class="reservations" aria-labelledby="booking-heading">
-        <header class="panel-heading"><h2 id="booking-heading">{{ 'Run locally' if preview else 'Reservations' }}</h2>{% if not preview %}<span class="counter">{{ bookings|length }}</span>{% endif %}</header>
+        <header class="panel-heading"><h2 id="booking-heading"{% if preview %} tabindex="-1"{% endif %}>{{ 'Demo bookings' if preview else 'Reservations' }}</h2><span class="counter"{% if preview %} id="demo-booking-count"{% endif %}>{{ bookings|length }}</span></header>
         {% if notice %}<p class="notice notice-ok" role="status">{{ notice }}</p>{% endif %}
         {% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
-        {% if preview %}<p>Public preview: compare fares and try <a href="admin.html">demo admin</a> in your browser. This is read-only for reservations; to book or cancel sample seats, <a href="https://github.com/Pramit-Pramanik/Flight-Reservation-Management#run-the-full-demo-locally">run the app locally</a>.</p>
+        {% if preview %}<p id="demo-booking-status" class="notice" role="status" hidden></p>
+        <p id="demo-booking-empty">No demo bookings yet.</p>
+        <ul class="ticket-list" id="demo-booking-list" aria-label="Saved demo bookings"></ul>
+        <p class="demo-booking-note">Saved in this browser only. No real ticket or payment.</p>
         {% elif bookings %}
         <ul class="ticket-list" aria-label="Saved reservations">
           {% for booking in bookings %}
@@ -117,6 +120,6 @@
     <footer class="site-foot">Sample fares and seats; no payment or airline connection. Seats are not assigned together.</footer>
   </main>
   <script src="{{ 'static/flight-motion.js' if preview else url_for('static', filename='flight-motion.js') }}" defer></script>
-  {% if preview %}<script src="static/demo.js" defer></script>{% endif %}
+  {% if preview %}<script src="static/public-bookings.js" defer></script><script src="static/demo.js" defer></script>{% endif %}
 </body>
 </html>
