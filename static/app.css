@@ -93,3 +93,6 @@ button{cursor:pointer}
 @media(max-width:355px){.mast{flex-wrap:wrap}.mast .tag{display:none}.mast nav{justify-content:start}}
 @media(prefers-reduced-motion:no-preference){.action,.cancel{transition:background-color .16s ease}}
 
+
+[hidden] { display: none !important; }
+#clear-preview { cursor: pointer; background: none; border: 0; padding: 0; }
