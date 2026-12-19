@@ -8,6 +8,10 @@ A flight reservation demo built on the original Flight Reservation Management pr
 
 The original CSVs contain three airlines and nine destination/airline records. These are sample routes, fares, and seat counts, not schedules, current availability, or ticket offers. Kolkata (CCU), Delhi (DEL), and Bengaluru (BLR; “Bangalore” in the original data) use published airport codes. No passenger records ship with the project.
 
+## Real-flight search
+
+[Live flight search](https://pramit-pramanik.github.io/Flight-Reservation-Management/live.html) sends the airports, dates, and adult count you enter to KAYAK India. Search results and current offers are on KAYAK; booking, payment, and ticket servicing are with the airline or travel agency you choose. Flight Desk does not fetch or quote live fares, issue tickets, or operate an affiliate arrangement. The separate booking simulator continues to use its sample catalog.
+
 ## Run the full demo locally
 
 Use Python 3.11+ and MySQL 8.4. From the repository folder:

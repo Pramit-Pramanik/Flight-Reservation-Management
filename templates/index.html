@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#20382c">
   <title>Flight Desk · Group trip planner</title>
   <link rel="stylesheet" href="{{ 'static/app.css' if preview else url_for('static', filename='app.css') }}">
+  {% if preview %}<link rel="stylesheet" href="static/live-flights.css">{% endif %}
 </head>
 <body>
   <a class="skip" href="#planner">Skip to trip planner</a>
@@ -14,7 +15,7 @@
       <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 14.5 21 5l-6 15-3.5-6.5L3 14.5Zm8.5-1L21 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Flight Desk
     </a>
-    {% if preview %}<a class="data-label" href="admin.html">Demo admin</a>{% else %}<a class="data-label" href="{{ url_for('admin.index') }}">Flight admin</a>{% endif %}
+    {% if preview %}<nav class="live-links" aria-label="Flight Desk"><a class="data-label live-link" href="live.html">Live flight search</a><a class="data-label" href="admin.html">Demo admin</a></nav>{% else %}<a class="data-label" href="{{ url_for('admin.index') }}">Flight admin</a>{% endif %}
   </div></header>
   <section class="hero" aria-labelledby="page-heading">
     <div class="frame hero-inner">

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102233">
+  <title>Live flight search · Flight Desk</title>
+  <link rel="stylesheet" href="static/app.css">
+  <link rel="stylesheet" href="static/live-flights.css">
+  <script src="static/live-flights.js" defer></script>
+</head>
+<body>
+  <header class="mast live-mast"><div class="frame mast-inner">
+    <a class="brand" href="./">Flight Desk</a>
+    <a class="data-label" href="./">Booking demo</a>
+  </div></header>
+  <main class="frame live-page">
+    <header>
+      <h1>Find real flights</h1>
+      <p>Enter your trip once. See current fares on KAYAK, then choose an airline or travel agency to book with.</p>
+    </header>
+    <form id="live-search" class="live-search" aria-label="Find real flights">
+      <div><label for="live-origin">From</label><input id="live-origin" list="airports" placeholder="CCU" pattern="[A-Za-z]{3}" minlength="3" maxlength="3" autocomplete="off" autocapitalize="characters" required></div>
+      <div><label for="live-destination">To</label><input id="live-destination" list="airports" placeholder="DEL" pattern="[A-Za-z]{3}" minlength="3" maxlength="3" autocomplete="off" autocapitalize="characters" required></div>
+      <div><label for="live-outbound">Depart</label><input id="live-outbound" type="date" required></div>
+      <div><label for="live-return">Return <span>(optional)</span></label><input id="live-return" type="date"></div>
+      <div><label for="live-adults">Adults</label><input id="live-adults" type="number" inputmode="numeric" min="1" max="9" step="1" value="1" required></div>
+      <button type="submit" class="action" disabled>See fares on KAYAK</button>
+    </form>
+    <datalist id="airports">
+      <option value="CCU">Kolkata</option>
+      <option value="DEL">New Delhi</option>
+      <option value="BLR">Bengaluru</option>
+    </datalist>
+    <p class="live-note">Use three-letter airport codes. Leave the return date blank for a one-way flight.</p>
+    <noscript><p>JavaScript is off. <a href="https://www.kayak.co.in/flights">Search directly on KAYAK</a>.</p></noscript>
+    <p class="live-disclaimer">You’ll leave Flight Desk. Prices and availability can change. Flight Desk does not take payment, issue tickets, or handle changes and refunds.</p>
+  </main>
+</body>
+</html>

@@ -28,16 +28,18 @@ def export(destination):
                                travelers=1, budget_text="",
                                db_online=True, airport_codes=AIRPORT_CODES)
         admin_html = render_template("public_admin.html")
+        live_html = render_template("live_flights.html")
     assets = destination / "static"
     assets.mkdir(parents=True, exist_ok=True)
     (destination / "index.html").write_text(html, encoding="utf-8")
     (destination / "admin.html").write_text(admin_html, encoding="utf-8")
+    (destination / "live.html").write_text(live_html, encoding="utf-8")
     (assets / "catalog.json").write_text(json.dumps({
         "airlines": airline_names,
         "flights": [dict(row, price=float(row["price"])) for row in flights],
     }, ensure_ascii=False), encoding="utf-8")
     (destination / ".nojekyll").touch()
-    for name in ("app.css", "admin.css", "demo.js", "public-admin.js", "public-bookings.js", "flight-motion.js", "flight-etch.svg", "manrope-variable.ttf", "manrope-OFL.txt"):
+    for name in ("app.css", "admin.css", "demo.js", "public-admin.js", "public-bookings.js", "live-flights.js", "live-flights.css", "flight-motion.js", "flight-etch.svg", "manrope-variable.ttf", "manrope-OFL.txt"):
         shutil.copyfile(ROOT / "static" / name, assets / name)
 
 
