@@ -52,7 +52,7 @@
 
 
         <div class="flight-table">
-        <div class="board-head" aria-hidden="true"><span>Destination / Airline</span><span>Seats</span><span>Group fare</span><span class="board-action-label">Group fit</span></div>
+        <div class="board-head" aria-hidden="true"><span>Destination / Airline</span><span>Seats</span><span>Group fare</span><span class="board-action-label">Reservation</span></div>
         <ul class="flight-list" aria-label="Matching sample flights">
 
           <li class="flight-row" data-destination="Bangalore" data-airline="Vistara" data-id="D3" data-seats="100" data-price="1000">
@@ -161,16 +161,19 @@
       </section>
 
       <aside id="bookings" class="reservations" aria-labelledby="booking-heading">
-        <header class="panel-heading"><h2 id="booking-heading">Run locally</h2></header>
+        <header class="panel-heading"><h2 id="booking-heading" tabindex="-1">Demo bookings</h2><span class="counter" id="demo-booking-count">0</span></header>
 
 
-        <p>Public preview: compare fares and try <a href="admin.html">demo admin</a> in your browser. This is read-only for reservations; to book or cancel sample seats, <a href="https://github.com/Pramit-Pramanik/Flight-Reservation-Management#run-the-full-demo-locally">run the app locally</a>.</p>
+        <p id="demo-booking-status" class="notice" role="status" hidden></p>
+        <p id="demo-booking-empty">No demo bookings yet.</p>
+        <ul class="ticket-list" id="demo-booking-list" aria-label="Saved demo bookings"></ul>
+        <p class="demo-booking-note">Saved in this browser only. No real ticket or payment.</p>
 
       </aside>
     </div>
     <footer class="site-foot">Sample fares and seats; no payment or airline connection. Seats are not assigned together.</footer>
   </main>
   <script src="static/flight-motion.js" defer></script>
-  <script src="static/demo.js" defer></script>
+  <script src="static/public-bookings.js" defer></script><script src="static/demo.js" defer></script>
 </body>
 </html>

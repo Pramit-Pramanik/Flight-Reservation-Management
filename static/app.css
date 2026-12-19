@@ -90,3 +90,5 @@ h2{font-size:1.58rem;letter-spacing:-.036em;line-height:1.2;font-weight:800}
 .motion-control:hover{background:#254257}
 .motion-control:focus-visible{outline-color:#f4c678}
 @media(max-width:47rem){.motion-control{top:.3rem}}
+
+.reservations .demo-booking-note{margin-top:.7rem;font-size:.76rem}
