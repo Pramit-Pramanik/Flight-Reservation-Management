@@ -18,7 +18,13 @@
   </div></header>
   <section class="hero" aria-labelledby="page-heading">
     <div class="frame hero-inner">
-      <img class="hero-art" src="{{ 'static/flight-etch.svg' if preview else url_for('static', filename='flight-etch.svg') }}" width="600" height="262" alt="">
+      <object class="hero-art" id="flight-artwork" type="image/svg+xml" data="{{ 'static/flight-etch.svg' if preview else url_for('static', filename='flight-etch.svg') }}" width="600" height="262" aria-hidden="true" tabindex="-1"></object>
+      <button type="button" class="motion-control" id="flight-motion" aria-label="Pause flight animation" title="Pause flight animation" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path data-pause fill="currentColor" d="M7 5h3v14H7zm7 0h3v14h-3z"/>
+          <path data-play fill="currentColor" d="M8 5v14l11-7z" hidden/>
+        </svg>
+      </button>
       <h1 id="page-heading">{{ 'Browse sample flights' if preview else 'Plan a group flight' }}</h1>
       <p>{{ 'Sample routes and fares in a read-only preview.' if preview else 'Compare the total fare before you book.' }}</p>
     </div>
@@ -111,6 +117,7 @@
     </div>
     <footer class="site-foot">Sample fares and seats; no payment or airline connection. Seats are not assigned together.</footer>
   </main>
+  <script src="{{ 'static/flight-motion.js' if preview else url_for('static', filename='flight-motion.js') }}" defer></script>
   {% if preview %}<script src="static/demo.js" defer></script>{% endif %}
 </body>
 </html>
