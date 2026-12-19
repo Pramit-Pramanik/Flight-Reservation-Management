@@ -3,7 +3,7 @@
 A flight reservation demo built on the original Flight Reservation Management project. The browser and terminal interfaces share the same Python reservation logic and MySQL database.
 
 - **[Open the public preview](https://pramit-pramanik.github.io/Flight-Reservation-Management/)** to explore routes by destination and airline, with no sign-in.
-- **Run locally** to reserve or cancel sample seats and see the inventory update.
+- **Run locally** to compare the total fare for 1–9 travelers against a group budget, then reserve or cancel sample seats.
 - Read the [audit and verification report](AUDIT.md) for the refactor, testing, and hosting limits.
 
 The original CSVs contain three airlines and nine destination/airline records. These are sample routes, fares, and seat counts, not schedules, current availability, or ticket offers. Kolkata (CCU), Delhi (DEL), and Bengaluru (BLR; “Bangalore” in the original data) use published airport codes. No passenger records ship with the project.
@@ -38,7 +38,7 @@ python -m flight_reservation.seed
 python -m flask --app flight_reservation.web:create_app run --host 127.0.0.1 --port 5088
 ```
 
-Open [localhost:5088](http://localhost:5088/). In another configured shell, `python final.py` opens the terminal interface, including account registration, sign-in, and reservations. The optional terminal admin menu requires a distinct `FLIGHT_ADMIN_PASSWORD` you set. The web demo uses an isolated browser session rather than the terminal accounts. If you want browser sessions to survive a Flask restart, set a random, private `FLIGHT_SECRET_KEY` in the environment.
+Open [localhost:5088](http://localhost:5088/). Try Delhi for four travelers with a ₹15,000 total budget. The sample ₹12,000 option fits; the app explains why the other options do not. In another configured shell, `python final.py` opens the terminal interface, including account registration, sign-in, and reservations. The optional terminal admin menu requires a distinct `FLIGHT_ADMIN_PASSWORD` you set. The web demo uses an isolated browser session rather than the terminal accounts. If you want browser sessions to survive a Flask restart, set a random, private `FLIGHT_SECRET_KEY` in the environment.
 
 ## Project map
 

@@ -8,6 +8,7 @@ from flask import Flask, abort, flash, get_flashed_messages, redirect, render_te
 
 from .catalog import ROOT, AIRPORT_CODES, code
 from .repository import Repository, ReservationError, Settings
+from .trip import compare_flights, read_trip
 
 
 def create_app(repository=None):
@@ -30,6 +31,10 @@ def create_app(repository=None):
             abort(400)
         return owner
 
+    def trip_query():
+        return {key: request.args[key][:100] for key in ("q", "airline", "travelers", "budget")
+                if key in request.args}
+
     @app.get("/")
     def index():
         owner, token = demo_session()
@@ -43,9 +48,15 @@ def create_app(repository=None):
             online = True
         except ReservationError:
             rows, airlines, bookings, online = [], [], [], False
-        return render_template("index.html", flights=rows, q=q, airline=airline, airlines=airlines,
+        travelers, budget, budget_text, trip_error = read_trip(request.args)
+        options = compare_flights(rows, travelers, budget)
+        fits = [row for row in options if row["fits"]]
+        return render_template("index.html", flights=options, q=q, airline=airline, airlines=airlines,
                                bookings=bookings, notice=notices.get("notice"), error=notices.get("error"),
-                               db_online=online, csrf_token=token, airport_codes=AIRPORT_CODES), 200 if online else 503
+                               db_online=online, csrf_token=token, airport_codes=AIRPORT_CODES,
+                               travelers=travelers, budget_text=budget_text, trip_error=trip_error,
+                               fit_count=len(fits), best=fits[0] if fits else None,
+                               trip_query=trip_query()), 200 if online else 503
 
     @app.post("/book")
     def book():
@@ -57,7 +68,7 @@ def create_app(repository=None):
             flash(f"Demo reservation saved. Reference: {pnr}.", "notice")
         except (ReservationError, ValueError) as exc:
             flash(str(exc) if isinstance(exc, ReservationError) else "Choose a valid flight and seat count.", "error")
-        return redirect(url_for("index", _anchor="bookings"), code=303)
+        return redirect(url_for("index", _anchor="bookings", **trip_query()), code=303)
 
     @app.post("/cancel")
     def cancel():
@@ -67,7 +78,7 @@ def create_app(repository=None):
             flash("Demo reservation cancelled; the seats are available again.", "notice")
         except ReservationError as exc:
             flash(str(exc), "error")
-        return redirect(url_for("index", _anchor="bookings"), code=303)
+        return redirect(url_for("index", _anchor="bookings", **trip_query()), code=303)
 
     @app.after_request
     def prevent_shared_caching(response):

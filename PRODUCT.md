@@ -1,0 +1,2 @@
+# Flight Desk
+Flight Desk is a portfolio booking simulator, not a live flight search engine. The local traveler plans a one-way group trip by destination, party size and maximum combined fare, compares sample options, and can reserve and cancel simulated seats. The public preview is a read-only catalog. Existing MySQL, CLI and browser session behavior are preserved. Do not imply live prices, real tickets, or adjacent seats.

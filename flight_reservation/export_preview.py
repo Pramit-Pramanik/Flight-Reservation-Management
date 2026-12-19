@@ -28,7 +28,7 @@ def export(destination):
     assets.mkdir(parents=True, exist_ok=True)
     (destination / "index.html").write_text(html, encoding="utf-8")
     (destination / ".nojekyll").touch()
-    for name in ("app.css", "demo.js"):
+    for name in ("app.css", "demo.js", "flight-etch.svg", "manrope-variable.ttf", "manrope-OFL.txt"):
         shutil.copyfile(ROOT / "static" / name, assets / name)
 
 
