@@ -163,7 +163,7 @@ class Repository:
     def add_flight(self, flight_id, airline, destination, seats, price):
         if not destination or len(destination) > 100 or not 0 <= seats <= 10000:
             raise ValueError("Enter a destination name and 0–10,000 seats.")
-        self._modify("INSERT INTO destination_data VALUES (%s,%s,%s,%s,%s)",
+        self._modify("INSERT INTO destination_data (D_No,A_No,Dest_Name,Total_Seats,Price) VALUES (%s,%s,%s,%s,%s)",
                      (code(flight_id), code(airline, 12), destination, seats, fare(price)))
 
     def delete_flight(self, flight_id):
@@ -172,3 +172,32 @@ class Repository:
 
     def set_price(self, flight_id, price):
         self._modify("UPDATE destination_data SET Price=%s WHERE D_No=%s", (fare(price), code(flight_id)))
+
+
+    def admin_flights(self):
+        with self.transaction() as db:
+            db.execute("""SELECT d.D_No AS id,d.Dest_Name AS destination,d.A_No AS airline_code,
+                    a.A_name AS airline,d.Total_Seats AS seats,d.Price AS price
+                FROM destination_data d JOIN airline_data a ON a.A_No=d.A_No
+                ORDER BY d.Dest_Name,d.Price,d.D_No""")
+            return db.fetchall()
+
+    def update_flight(self, flight_id, airline, destination, seats, price, original_seats):
+        flight_id, airline = code(flight_id), code(airline, 12)
+        destination = destination.strip()
+        price = fare(price)
+        if not destination or len(destination) > 100 or not 0 <= seats <= 10000:
+            raise ValueError("Enter a destination name and 0-10,000 seats.")
+        with self.transaction() as db:
+            db.execute("SELECT A_No,Dest_Name,Total_Seats FROM destination_data WHERE D_No=%s FOR UPDATE", (flight_id,))
+            prior = db.fetchone()
+            if prior is None:
+                raise ReservationError("Flight not found.")
+            if prior["Total_Seats"] != original_seats:
+                raise ReservationError("Seat availability changed while you were editing. Review the latest count and try again.")
+            if (prior["A_No"], prior["Dest_Name"]) != (airline, destination):
+                db.execute("SELECT PNR FROM user_booking WHERE D_No=%s LIMIT 1", (flight_id,))
+                if db.fetchone():
+                    raise ReservationError("Cancel or honor existing reservations before changing this itinerary.")
+            db.execute("""UPDATE destination_data SET A_No=%s,Dest_Name=%s,Total_Seats=%s,Price=%s
+                WHERE D_No=%s""", (airline, destination, seats, price, flight_id))

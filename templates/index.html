@@ -14,7 +14,7 @@
       <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 14.5 21 5l-6 15-3.5-6.5L3 14.5Zm8.5-1L21 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Flight Desk
     </a>
-    <span class="data-label">{{ 'Public preview' if preview else 'Booking demo' }}</span>
+    {% if preview %}<span class="data-label">Public preview</span>{% else %}<a class="data-label" href="{{ url_for('admin.index') }}">Flight admin</a>{% endif %}
   </div></header>
   <section class="hero" aria-labelledby="page-heading">
     <div class="frame hero-inner">

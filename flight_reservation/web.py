@@ -6,6 +6,7 @@ import secrets
 
 from flask import Flask, abort, flash, get_flashed_messages, redirect, render_template, request, session, url_for
 
+from .admin import register_admin
 from .catalog import ROOT, AIRPORT_CODES, code
 from .repository import Repository, ReservationError, Settings
 from .trip import compare_flights, read_trip
@@ -21,6 +22,7 @@ def create_app(repository=None):
     def demo_session():
         if "owner" not in session:
             session["owner"] = "demo:" + secrets.token_hex(16)
+        if "csrf" not in session:
             session["csrf"] = secrets.token_hex(32)
         return session["owner"], session["csrf"]
 
@@ -87,4 +89,5 @@ def create_app(repository=None):
         response.headers["X-Content-Type-Options"] = "nosniff"
         return response
 
+    register_admin(app, repo, protected_owner, demo_session)
     return app

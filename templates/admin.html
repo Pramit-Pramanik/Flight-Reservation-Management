@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20382c">
+  <title>Flight admin · Flight Desk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+  <header class="mast"><div class="frame mast-inner">
+    <a class="brand" href="{{ url_for('index') }}">Flight Desk</a>
+    {% if active %}<form method="post" action="{{ url_for('admin.sign_out') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="admin-signout">Sign out</button></form>{% endif %}
+  </div></header>
+  <main class="frame admin-main">
+    <h1>Flight admin</h1>
+    {% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
+    {% for category, message in get_flashed_messages(with_categories=true) %}<p class="notice {{ 'notice-error' if category == 'error' else 'notice-ok' }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>{% endfor %}
+    {% if active and not error %}
+    <section class="admin-panel" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a flight</h2>
+      <form class="admin-fields" method="post" action="{{ url_for('admin.save') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label>Flight code<input name="flight_id" placeholder="e.g. D10" maxlength="16" pattern="[A-Za-z0-9][A-Za-z0-9-]*" required></label>
+        <label>Airline<select name="airline" required><option value="">Choose airline</option>{% for carrier in airlines %}<option value="{{ carrier.code }}">{{ carrier.name }}</option>{% endfor %}</select></label>
+        <label>Destination<input name="destination" maxlength="100" required></label>
+        <label>Available seats<input name="seats" type="number" min="0" max="10000" step="1" required></label>
+        <label>Fare per seat (₹)<input name="price" type="number" min="0.01" max="9999999999.99" step="0.01" required></label>
+        <button type="submit" class="action">Add flight</button>
+      </form>
+    </section>
+    <section class="admin-panel" aria-labelledby="edit-heading">
+      <h2 id="edit-heading">Edit flights</h2>
+      <p class="admin-hint">Existing reservations keep their original fare and itinerary. Seat counts can change when a traveler books or cancels.</p>
+      <div class="admin-rows">
+      {% for flight in flights %}
+        <details>
+          <summary><strong>{{ flight.destination }}</strong><span>{{ flight.airline }} · {{ flight.id }}</span><span>{{ flight.seats }} seats</span></summary>
+          <form class="admin-fields admin-edit" method="post" action="{{ url_for('admin.save') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="existing" value="{{ flight.id }}">
+            <input type="hidden" name="original_seats" value="{{ flight.seats }}">
+            <label>Airline<select name="airline" required>{% for carrier in airlines %}<option value="{{ carrier.code }}"{% if carrier.code == flight.airline_code %} selected{% endif %}>{{ carrier.name }}</option>{% endfor %}</select></label>
+            <label>Destination<input name="destination" value="{{ flight.destination }}" maxlength="100" required></label>
+            <label>Available seats<input name="seats" type="number" min="0" max="10000" value="{{ flight.seats }}" required></label>
+            <label>Fare per seat (₹)<input name="price" type="number" min="0.01" max="9999999999.99" step="0.01" value="{{ flight.price }}" required></label>
+            <button type="submit" class="action">Save flight</button>
+          </form>
+        </details>
+      {% else %}<p>No flights yet.</p>{% endfor %}
+      </div>
+    </section>
+    {% elif not active %}
+    <section class="admin-panel admin-login">
+      {% if configured %}
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label>Admin password<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+        <button type="submit" class="action">Sign in</button>
+      </form>
+      {% else %}
+      <h2>Set up admin access</h2>
+      <p>From the project folder, run this command and choose a password. Then refresh this page.</p>
+      <pre><code>python -m flight_reservation.admin</code></pre>
+      {% endif %}
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
